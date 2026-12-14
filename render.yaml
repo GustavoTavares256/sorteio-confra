@@ -1,0 +1,21 @@
+# Blueprint do Render: New → Blueprint → escolha este repositório.
+services:
+  - type: web
+    name: amigo-secreto
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: NODE_VERSION
+        value: "22"
+      # Preencha no painel do Render com os dados do Turso:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_AUTH_TOKEN
+        sync: false

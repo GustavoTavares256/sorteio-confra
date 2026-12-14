@@ -57,36 +57,40 @@ As rotas marcadas como *organizador* exigem `Authorization: Bearer <adminToken>`
 
 Formato dos erros: `{ "error": { "code", "message", "details?" } }`.
 
-## Deploy (sem VPS)
+## Deploy gratuito (Render + Turso)
 
-Em produção, o backend também serve o site: é **um único serviço**. Como o banco é um arquivo SQLite, a hospedagem precisa de **disco persistente**.
+Em produção, o backend também serve o site: é **um único serviço**. O banco fica no **Turso** (SQLite na nuvem, plano gratuito), porque o disco do Render free é apagado quando o app dorme.
 
-### Railway (recomendado)
+### 1. Banco no Turso
+1. Crie a conta em https://turso.tech (dá para entrar com o GitHub).
+2. Crie um banco, por exemplo `amigo-secreto`.
+3. Copie a **URL do banco** (`libsql://amigo-secreto-<usuario>.turso.io`).
+4. Gere e copie um **token** do banco (*Create Token*).
 
-1. Suba o projeto para um repositório no GitHub.
-2. No Railway: **New Project → Deploy from GitHub repo**.
-3. No serviço, adicione um **Volume** montado em `/data`.
-4. Em **Variables**, defina:
-   ```
-   NODE_ENV=production
-   DATABASE_URL=file:/data/amigo-secreto.db
-   TRUST_PROXY=1
-   ```
-5. Em **Settings**, use o build `npm run build` e o start `npm start`.
-6. Em **Settings → Networking**, gere um domínio. Os links dos participantes usam esse domínio automaticamente. Se quiser fixar outro, defina `PUBLIC_APP_URL`.
+### 2. App no Render
+1. Crie a conta em https://render.com (dá para entrar com o GitHub).
+2. Clique em **New → Blueprint** e escolha este repositório. O arquivo `render.yaml` já configura o build, o start e o plano free.
+3. Quando o Render pedir, preencha:
+   - `DATABASE_URL` com a URL `libsql://...` do Turso
+   - `DATABASE_AUTH_TOKEN` com o token do Turso
+4. Clique em **Apply** e aguarde o deploy. As tabelas são criadas automaticamente na primeira inicialização (`backend/scripts/migrate.js`).
+5. Abra `https://<seu-app>.onrender.com/api/health`. A resposta deve ser `{"status":"ok"}`.
 
-> ⚠️ O plano gratuito do Render **não** tem disco persistente: o banco SQLite seria apagado a cada deploy ou reinício. Para usar Render ou outro host sem disco, troque o banco por um MySQL ou Postgres gerenciado. Basta mudar o `provider` em `backend/prisma/schema.prisma` e o adaptador em `backend/src/config/prisma.js`.
+A cada `git push`, o Render publica a nova versão sozinho.
+
+> No plano free, o Render "dorme" depois de 15 minutos sem acesso. O primeiro acesso depois disso leva cerca de 1 minuto para carregar. Os dados não se perdem, porque ficam no Turso.
 
 ### Variáveis de ambiente
 
 | Variável | Padrão | Descrição |
 |---|---|---|
-| `DATABASE_URL` | `file:./dev.db` | Caminho do arquivo SQLite |
+| `DATABASE_URL` | `file:./dev.db` | Arquivo SQLite local ou `libsql://...` do Turso |
+| `DATABASE_AUTH_TOKEN` | *(vazio)* | Token do Turso (só em produção) |
 | `PORT` | `3333` | Porta do servidor |
 | `NODE_ENV` | `development` | `production` em produção |
 | `PUBLIC_APP_URL` | *(vazio)* | Domínio usado nos links. Vazio = domínio da própria requisição |
 | `CORS_ORIGIN` | `http://localhost:5173` | Origens liberadas (só é necessário se o site e a API estiverem em domínios diferentes) |
-| `TRUST_PROXY` | `0` | Use `1` atrás de um proxy (Railway, Render etc.) |
+| `TRUST_PROXY` | `0` | Use `1` atrás de um proxy (Render etc.) |
 
 ## Estrutura
 
