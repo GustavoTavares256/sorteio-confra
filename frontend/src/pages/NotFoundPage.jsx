@@ -3,7 +3,7 @@ import Dice from '../components/Dice.jsx';
 
 export default function NotFoundPage() {
   return (
-    <main className="grid min-h-dvh place-items-center px-5 text-center">
+    <main className="grid flex-1 place-items-center px-5 text-center">
       <div>
         <Dice size={90} />
         <h1 className="mt-14 font-display text-5xl font-semibold text-gold-100">Página não encontrada</h1>

@@ -83,12 +83,12 @@ export default function RevealPage() {
   }
 
   if (phase === 'loading') {
-    return <div className="grid min-h-dvh place-items-center text-gold-300"><Spinner className="size-8" /></div>;
+    return <div className="grid flex-1 place-items-center text-gold-300"><Spinner className="size-8" /></div>;
   }
 
   if (phase === 'invalid' || phase === 'error') {
     return (
-      <main className="grid min-h-dvh place-items-center px-5">
+      <main className="grid flex-1 place-items-center px-5">
         <motion.div {...fade} className="glass max-w-sm rounded-3xl p-8 text-center">
           <LinkIcon className="mx-auto mb-4 size-10 text-gold-400/70" strokeWidth={1.4} />
           <h1 className="font-display text-3xl font-semibold text-gold-100">
@@ -109,7 +109,7 @@ export default function RevealPage() {
   const firstName = data.participant.name.split(' ')[0];
 
   return (
-    <main className="relative flex min-h-dvh flex-col items-center overflow-hidden px-5 pb-10 pt-6 text-center">
+    <main className="relative flex flex-1 flex-col items-center overflow-hidden px-5 pb-4 pt-6 text-center">
       <Logo asLink={false} />
 
       {/* clarão dourado no momento da revelação */}

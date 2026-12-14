@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import Background from './components/Background.jsx';
 import Spinner from './components/Spinner.jsx';
+import Footer from './components/Footer.jsx';
 
 // Cada página é carregada sob demanda (o participante não baixa o painel do organizador).
 const HomePage = lazy(() => import('./pages/HomePage.jsx'));
@@ -13,15 +14,18 @@ export default function App() {
   return (
     <>
       <Background />
-      <div className="relative z-10 min-h-dvh">
-        <Suspense fallback={<div className="grid min-h-dvh place-items-center text-gold-300"><Spinner className="size-8" /></div>}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/organizar/:id" element={<OrganizerPage />} />
-            <Route path="/sorteio/:token" element={<RevealPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
+      <div className="relative z-10 flex min-h-dvh flex-col">
+        <div className="flex flex-1 flex-col">
+          <Suspense fallback={<div className="grid flex-1 place-items-center text-gold-300"><Spinner className="size-8" /></div>}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/organizar/:id" element={<OrganizerPage />} />
+              <Route path="/sorteio/:token" element={<RevealPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
+        </div>
+        <Footer />
       </div>
     </>
   );
