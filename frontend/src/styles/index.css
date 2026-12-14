@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/manrope';
+
+@theme {
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+
+  --color-ink: #0a0508;
+  --color-wine-950: #16050d;
+  --color-wine-900: #250815;
+  --color-wine-800: #3a0d21;
+  --color-wine-700: #561330;
+  --color-wine-600: #74193f;
+  --color-gold-100: #fbf1d6;
+  --color-gold-200: #f6e2ad;
+  --color-gold-300: #eccd85;
+  --color-gold-400: #dcb262;
+  --color-gold-500: #c99a45;
+  --color-gold-600: #a77a30;
+  --color-gold-700: #7d5a22;
+}
+
+@layer base {
+  html { color-scheme: dark; -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-ink font-sans text-gold-100/90 antialiased min-h-dvh;
+  }
+  ::selection { background: rgb(201 154 69 / 0.35); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-gold-400); outline-offset: 3px; border-radius: 6px; }
+}
+
+@utility text-gold-gradient {
+  background: linear-gradient(120deg, #a77a30 0%, #f6e2ad 30%, #dcb262 50%, #fbf1d6 65%, #a77a30 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glass {
+  background: linear-gradient(160deg, rgb(58 13 33 / 0.55), rgb(22 5 13 / 0.6));
+  border: 1px solid rgb(220 178 98 / 0.16);
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(246 226 173 / 0.06);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+@utility eyebrow {
+  @apply text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-gold-400/80;
+}
+
+@keyframes shimmer { to { background-position: -220% center; } }
+@keyframes float-up {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  15%  { opacity: var(--o, 0.6); }
+  85%  { opacity: var(--o, 0.6); }
+  100% { transform: translate3d(var(--dx, 0px), -110vh, 0); opacity: 0; }
+}
+@keyframes twinkle { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
+
+.animate-shimmer { animation: shimmer 6s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}

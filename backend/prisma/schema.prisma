@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Event {
+  id             String        @id @default(cuid())
+  name           String
+  description    String?
+  // OPEN = aceitando participantes | DRAWN = sorteio feito (imutável)
+  status         String        @default("OPEN")
+  drawDate       DateTime?
+  // SHA-256 do token do link de administração (o token em claro nunca é salvo)
+  adminTokenHash String        @unique
+  participants   Participant[]
+  createdAt      DateTime      @default(now())
+}
+
+model Participant {
+  id                    String       @id @default(cuid())
+  name                  String
+  phone                 String?
+  eventId               String
+  event                 Event        @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  // SHA-256 do token do link do participante
+  tokenHash             String?      @unique
+  // Unique => cada pessoa é sorteada no máximo uma vez
+  assignedParticipantId String?      @unique
+  assignedParticipant   Participant? @relation("Assignment", fields: [assignedParticipantId], references: [id])
+  assignedBy            Participant? @relation("Assignment")
+  revealedAt            DateTime?
+  createdAt             DateTime     @default(now())
+
+  @@unique([eventId, name])
+}
